@@ -363,7 +363,7 @@ npm test        # = node test/caps.test.mjs && … && node test/compat.test.mjs
 
 ## Known limitations
 
-- Relies on DSH plugin internals (Agent service, session events, `tools.restrict`, …). An app update can still break it, but the compat check reports it instead of failing silently. Verified on a real app only in the author's setup: real dispatches on 0.2.2-rc.3; on 0.2.2-rc.5 (2026-11-19) the startup check passes and a source comparison shows no change in the packages the plugin relies on, but real dispatches have not been observed yet.
+- Relies on DSH plugin internals (Agent service, session events, `tools.restrict`, …). An app update can still break it, but the compat check reports it instead of failing silently. Verified on a real app only in the author's setup: real dispatches on 0.2.2-rc.3; on 0.2.2-rc.5 (2026-11-19) the startup check passes and a source comparison shows no change in the packages the plugin relies on; on 0.3.0-rc.4 (2026-12-19) every required startup check passes and two real dispatch runs were observed (8 and 6 workers — spawn, tool isolation, readiness probe, call-cap notices, report delivery, finish). The app's internal agent loop changed a lot in that release, but the plugin needed no change.
 - Tests use a fake app; in the real app, check `plugin.log`.
 - The call cap is a **notice**, not a hard stop. Only the verifier is stopped after a timeout.
 - The verdict is read from the verifier's last text message only.
